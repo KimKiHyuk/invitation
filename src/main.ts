@@ -622,6 +622,8 @@ document.addEventListener('focusin', (event) => {
   if (!(target instanceof HTMLElement) || target.closest('.reading-band, .lightbox')) return
 
   window.requestAnimationFrame(() => {
+    // Fragment navigation can move focus away before this frame runs.
+    if (document.activeElement !== target) return
     const bandBottom = readingBand?.getBoundingClientRect().bottom ?? 0
     const targetTop = target.getBoundingClientRect().top
     if (targetTop < bandBottom + 12) {
