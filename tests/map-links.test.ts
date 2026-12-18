@@ -4,6 +4,28 @@ import { invitationData } from '../src/data/invitation'
 import { getPreferredMapLaunchHref, isAndroidDevice, resolveMapLinkTemplate } from '../src/lib/map-links'
 
 describe('map link helpers', () => {
+  it('uses the registered wedding hall coordinates for the pin and all routes', () => {
+    const { latitude, longitude, links } = invitationData.venue
+    expect([latitude, longitude]).toEqual([37.8605717, 127.7328071])
+    for (const link of links) {
+      if (link.tone === 'kakao') {
+        expect(link.href.endsWith(`,${latitude},${longitude}`)).toBe(true)
+        continue
+      }
+      const naver = link.tone === 'naver'
+      for (const href of [link.appHref, link.androidIntentHref]) {
+        const params = new URL(href).searchParams
+        expect(params.get(naver ? 'dlat' : 'goaly')).toBe(String(latitude))
+        expect(params.get(naver ? 'dlng' : 'goalx')).toBe(String(longitude))
+      }
+      if (!naver) {
+        const params = new URL(link.href).searchParams
+        expect(params.get('lat')).toBe(String(latitude))
+        expect(params.get('lon')).toBe(String(longitude))
+      }
+    }
+  })
+
   it('injects the current app URL into templated map links', () => {
     const naverLink = invitationData.venue.links.find((link) => link.label === '네이버맵')
 
@@ -43,8 +65,8 @@ describe('map link helpers', () => {
 
     expect(tmapLink).toBeDefined()
     expect('appHref' in tmapLink! && tmapLink.appHref).toContain('goalname=')
-    expect('appHref' in tmapLink! && tmapLink.appHref).toContain('goalx=127.7323')
-    expect('appHref' in tmapLink! && tmapLink.appHref).toContain('goaly=37.861')
+    expect('appHref' in tmapLink! && tmapLink.appHref).toContain('goalx=127.7328071')
+    expect('appHref' in tmapLink! && tmapLink.appHref).toContain('goaly=37.8605717')
     expect('androidIntentHref' in tmapLink! && tmapLink.androidIntentHref).toContain('package=com.skt.tmap.ku')
   })
 })

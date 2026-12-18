@@ -1,3 +1,7 @@
+// 미래컨벤션웨딩홀 · Naver Place 13336897
+const latitude = 37.8605717
+const longitude = 127.7328071
+
 export const invitationData = {
   seo: {
     url: 'https://kimkihyuk.github.io/invitation/',
@@ -54,15 +58,15 @@ export const invitationData = {
     name: '미래컨벤션웨딩홀',
     hall: '1층 빌라드엠홀',
     address: '강원특별자치도 춘천시 퇴계로 118 미래컨벤션웨딩홀',
-    latitude: 37.861,
-    longitude: 127.7323,
+    latitude,
+    longitude,
     mapPreviewSrc: '/images/naver-map-preview.avif',
     links: [
       {
         label: '카카오맵',
         tone: 'kakao',
         description: '현재 위치 기준 길찾기',
-        href: 'https://map.kakao.com/link/to/%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,37.861,127.7323',
+        href: `https://map.kakao.com/link/to/%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,${latitude},${longitude}`,
       },
       {
         label: '네이버맵',
@@ -70,19 +74,19 @@ export const invitationData = {
         description: '내비게이션 바로 실행',
         href: 'https://naver.me/xHgpQQ2i',
         appHref:
-          'nmap://navigation?dlat=37.861&dlng=127.7323&dname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&appname={APP_URL}',
+          `nmap://navigation?dlat=${latitude}&dlng=${longitude}&dname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&appname={APP_URL}`,
         androidIntentHref:
-          'intent://navigation?dlat=37.861&dlng=127.7323&dname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&appname={APP_URL}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;end',
+          `intent://navigation?dlat=${latitude}&dlng=${longitude}&dname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&appname={APP_URL}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;end`,
       },
       {
         label: '티맵',
         tone: 'tmap',
         description: '차량 길안내 바로 실행',
-        href: 'https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&lon=127.7323&lat=37.861',
+        href: `https://www.tmap.co.kr/tmap2/mobile/route.jsp?name=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&lon=${longitude}&lat=${latitude}`,
         appHref:
-          'tmap://route?goalname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&goalx=127.7323&goaly=37.861',
+          `tmap://route?goalname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&goalx=${longitude}&goaly=${latitude}`,
         androidIntentHref:
-          'intent://route?goalname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&goalx=127.7323&goaly=37.861#Intent;scheme=tmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.skt.tmap.ku;end',
+          `intent://route?goalname=%EB%AF%B8%EB%9E%98%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&goalx=${longitude}&goaly=${latitude}#Intent;scheme=tmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.skt.tmap.ku;end`,
       },
     ],
     directions: [
